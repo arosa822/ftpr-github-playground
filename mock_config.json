@@ -1,0 +1,15 @@
+{
+  "description": "FTPR Testing Configuration - Control pipeline behavior for testing metric scraping",
+  "force_failure": false,
+  "failure_stage": null,
+  "failure_modes": {
+    "none": "All stages pass (FTPR = 100%)",
+    "lint": "Fail at lint stage",
+    "test": "Fail at test stage",
+    "build": "Fail at build stage"
+  },
+  "metadata": {
+    "purpose": "Control CI pipeline outcomes for FTPR metric validation",
+    "ftpr_definition": "Success when all three stages (lint, test, build) pass on first commit of MR"
+  }
+}
