@@ -11,6 +11,11 @@ on:
     branches: ['**']
   workflow_dispatch:
 
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
 jobs:
   # Lint Stage - Simulates code quality and security checks
   lint:
@@ -39,6 +44,7 @@ jobs:
 
       - name: Publish lint test results
         if: always()
+        continue-on-error: true
         uses: dorny/test-reporter@v1
         with:
           name: Lint Results
@@ -82,6 +88,7 @@ jobs:
 
       - name: Publish test results
         if: always()
+        continue-on-error: true
         uses: dorny/test-reporter@v1
         with:
           name: Test Results
@@ -91,6 +98,7 @@ jobs:
 
       - name: Code Coverage Report
         if: always()
+        continue-on-error: true
         uses: irongut/CodeCoverageSummary@v1.3.0
         with:
           filename: coverage.xml
